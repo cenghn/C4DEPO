@@ -1,216 +1,157 @@
 C4DEPO 1.0.7 · Cinema 4D 2027 / Windows
 
-1.0.7 DEĞİŞİKLİKLERİ
-- Tür sekmelerine Dokular, Gobolar ve Bokeh eklendi (önce yalnız Tümü'nde
-  görünüyorlardı). Yedi sekme 1280 px pencerede de sığar.
-- OpenPBR seçiliyken OpenPBR'ın birebir karşılamadığı malzemeler (anisotropi yönü,
-  coat yönü, cam ek pürüzlülüğü, ışık yayma, dokulu ince film) artık hata vermez:
-  Redshift Standard ile kurulur. Kart seçilince durum çubuğunda önceden sarı not,
-  ekleyince nedeni yazılır. D:\Greyscalegorilla'da 2.676 malzemenin 218'i
-  (anisotropi yönü: Embossed/Perforated Metal, paracord, kumaşlar) Standard'a geçer.
-- Önizleme renderları ayrı klasöre kaydedilir: D:\C4DEklenti\Onizlemeler.
-Katalog yeniden taranmaz (tarama kuralları değişmedi).
-2.676 malzemenin model seçimi kütüphanede çevrimdışı denetlendi; sekmeler ve sarı not
-C4D içinde görüldü.
-C4D 2027.1'de test edildi (kod değişmedi):
-- OpenPBR opaklık dokusu çalışıyor: Perforated Plastic'te delikler iki modelde de
-  görünür, harita çıkarılınca kaybolur. Coffee Gauze Cotton Fabric dolu görünür,
-  çünkü opaklık dokusu 244-255 aralığında (neredeyse tam opak); GSG'nin kendi
-  önizlemesi de dolu.
-- İnce filmli metal (Magnesium, 116.2 nm, IOR 1.45): Redshift Standard'da yalnız
-  hafif sıcak ton, OpenPBR'da belirgin mor-pembe. Coat kapatılınca değişmez;
-  birimler doğru (Standard nm, OpenPBR µm). Fark Redshift'in iki düğümünün metal
-  üzerindeki ince film modelinden gelir, aktarım hatası değildir.
-- Ctrl+Z (1.0.5'te doğrulanmamıştı): malzeme ekleme (Standard ve OpenPBR), yeni
-  gobo ışığı, seçili ışığa gobo atama ve kameraya bokeh atama tek geri almayla
-  tamamen geri döner (malzeme/ışık silinir, ışık dokusu ve kamera bokeh ayarları
-  eski hâline gelir).
-- OpenPBR -> Standard geçişi: OpenPBR seçiliyken Embossed Metals (anisotropi
-  yönü haritalı) hatasız Redshift Standard ile kurulur, render doğru. Durum
-  çubuğu notu ("Redshift Standard ile eklenecek: OpenPBR'da anisotropi yönü
-  karşılığı yok") ve ekleme mesajındaki neden üretilir.
+1.0.7 CHANGES
 
-1.0.6 DEĞİŞİKLİKLERİ
-Arayüz:
-- Kaynaklar kutusu kaynak sayısına göre boyutlanır (1-5 satır, fazlası kutuda
-  kayar); 3 kaynakta Figma ölçüsü.
-- Tek kaynakta "Paketler" altındaki kaynak adı gösterilmez ve liste yukarı kayar:
-  paket listesine 13 yerine 16 satır sığar. 0 veya 2+ kaynakta ad görünür.
-- Üst çubukta "C4DEPO" yazar; sürüm yanında küçük ve silik (tam hali pencere
-  başlığında).
-Katalog yalnız tarama kuralları ya da kaynaklar değişince yeniden taranır;
-sürüm yükseltmek tek başına yeniden tarama yaptırmaz.
-Bu sürümün arayüz değişiklikleri C4D içinde görülmedi; ölçüler kodla hesaplandı.
+Added Textures, Gobos, and Bokeh to the type tabs (previously only visible under All). All seven tabs fit even within a 1280 px window.
 
-1.0.5 DEĞİŞİKLİKLERİ
-İlk açılışta katalog bir kez yeniden taranır; eski önizlemeler yeniden render ister.
-Katalog (D:\Greyscalegorilla'da 10.312 kart -> 5.648):
-- Ek haritalı malzemeler artık eklenir (önce 395 malzeme hata veriyordu): AO,
-  puzzle matte, density, wrinkle ve coat normal kullanılmaz (not düşülür);
-  edge tint -> Reflection/Specular Color; normal yoksa bump haritası Height Field
-  bump olur. Aynı haritanın iki dosyası varsa ilki kullanılır.
-- _NORM normal haritaları ve coatopacity tanınır (345 normal haritası artık
-  malzemesine bağlanır); normalde _OGL, _DX'e tercih edilir.
-- Animasyonlu gobo kareleri tek kartta toplanır (ör. "Abstract01 · 180 kare").
-- HDRI'nın _sm küçük kopyası ayrı listelenmez; kart resmi olarak kullanılır.
-- GSG ürün kodları adlardan temizlenir (GSG_MA032_A001_ gibi).
-Işık ve kamera varlıkları artık malzemeye dönüşmez:
-- Gobo -> Redshift Spot ışığının dokusu (Gobo ışığı ekle). Seçili bir RS Spot
-  ışığı varsa ona atanır, yoksa yeni ışık oluşturulur. Animasyonlu gobolar
-  döngüde oynar.
-- Area Light Maps -> Redshift Area ışığının dokusu (Alan ışığı ekle); seçili RS
-  Area ışığı varsa ona atanır.
-- Bokeh -> görünümdeki etkin RS Camera'da Bokeh açılır, Diaphragm "Image" olur ve
-  görüntü atanır (Kameraya bokeh ata). Etkin RS Camera yoksa açık hata verir.
-- HDRI -> Dome Light (önceki gibi).
-Arayüz: üst çubukta seçili tür sekmesinin adı kırpılmaz ("Tü…" hatası).
-C4D 2027.1 içinde doğrulandı: Triplanar ayarları (Tri-Planar, Object), örnek
-malzemelerin Standard/OpenPBR kurulumu ve renderı, gobo/animasyonlu gobo, alan
-ışığı ve bokeh atamaları. Doğrulanmadı: Ctrl+Z ile geri alma, OpenPBR opaklık
-dokusu. Bilinen fark: ince filmli metalde renk OpenPBR'da görünür, Redshift
-Standard'da görünmez (değerler doğru aktarılır).
+When OpenPBR is selected, materials with features not directly supported by OpenPBR (anisotropy rotation, coat rotation, glass extra roughness, emission, textured thin film) no longer throw an error; they are built using Redshift Standard instead. Selecting a card displays a yellow notice in the status bar beforehand, and the reason is shown upon adding. In D:\Greyscalegorilla, 218 out of 2,676 materials (anisotropy rotation: Embossed/Perforated Metal, paracord, fabrics) fall back to Standard.
 
-1.0.4 DEĞİŞİKLİKLERİ
-Kaynaklar: GSG klasörleri kendiliğinden eklenmez; üst çubukta Sıfırla eklendi.
-Malzeme: yalnız dokulu malzemelerde Subsurface rengi ve yarıçapı düzeltildi;
-Transmission (cam), Emission ve Thin Film aktarımı eklendi.
-Önizleme: Redshift'in kendi küre sahnesiyle 512 px render.
-Arayüz Figma'nın iki sayfasıyla karşılaştırıldı: durum çubuğu her duruma göre
-sol/sağ yazı ve renkli bildirim gösterir; yükleniyor, boş, önizleme yok/hata,
-erişilemeyen kaynak ve boş paket yazıları Figma'daki gibidir; render alınmamış
-malzemede düğme "Önizleme üret" olur. Ayrıntılar açılınca başlıklı panel olur
-(Kaynak, Paket, Malzeme). "Kaynağı kaldır?" ve Sıfırla onayı özel çizilmiş
-pencerededir. Konumu güncelle yalnız erişilemeyen kaynakta görünür.
-Simge: arayüzün sarı rengiyle düz daire.
-Ekleme seçenekleri (sağ panel, kaydedilir: Preferences\GSG_Library\settings.json):
-- Redshift Standard / OpenPBR: malzemenin kurulacağı Redshift düğümü. OpenPBR
-  eşlemesi Standard Surface -> OpenPBR kurallarını izler (sheen -> fuzz, ince film
-  nm -> µm, subsurface yarıçap rengi -> Radius Scale). OpenPBR'ın birebir
-  karşılamadığı özellikler için bkz. 1.0.6: bu malzemeler Standard ile kurulur.
-- UV / Triplanar: Triplanar, tek bir RS UV Context Projection düğümünü Tri-Planar
-  modunda Output'un UV Context girişine bağlar; tüm dokular, normal haritası ve
-  displacement aynı projeksiyonu kullanır. Nesne uzayında çalışır. Etkin Triplanar
-  düğmesine tıklamak bir tekrarın boyutunu (cm) değiştirir; varsayılan 100 cm.
-- Önizleme seçili model ve projeksiyonla render edilir; her birleşim ayrı saklanır.
-Tür filtresi: üst çubukta Tümü / Malzemeler / Modeller / HDRI sekmeleri paket
-listesini türe göre süzer. Dokular, Gobolar ve Bokeh yalnız Tümü'nde görünür.
+Preview renders are saved to a separate folder: D:\C4DEklenti\Onizlemeler.
+The catalog is not rescanned (scanning rules did not change).
+Model selection for 2,676 materials was audited offline in the library; the tabs and yellow notice were verified inside C4D.
+Tested in C4D 2027.1 (no code changes):
 
-1.0.3 DÜZELTMELERİ
-Kaydırma tutamağı başlangıç fare konumu ve başlangıç kaydırma değeriyle
-hesaplanır; pencere konumuna ve tekrarlanan olaylara bağlı sürüklenme önlenir.
-Tutamağın dışına tıklama sayfa kaydırır; Esc sürüklemeyi geri alır.
-Kart yüksekliği, 12 px aralıklar, sağ önizleme alanı ve durum çubuğu
-Figma ölçülerine yaklaştırıldı. Klasör ekle/konumu güncelle penceresi,
-yerel düzenleme kutuları yerine tek özel çizim alanı kullanır.
-Alanlar Unicode yazı, seçim, yön tuşları, Tab ve Ctrl+A/C/X/V destekler.
-Klasör seçici ve pencere başlık çubuğu işletim sistemine aittir.
-C4D dışında denetlendi; C4D içindeki gerçek giriş ve kaydırma doğrulaması
-kullanıcı testinde yapılmalıdır. Birebir host görüntüsü doğrulanmadı.
+OpenPBR opacity texture works: holes in Perforated Plastic are visible in both models and disappear when the map is removed. Coffee Gauze Cotton Fabric renders solid because its opacity texture is in the 244–255 range (nearly fully opaque); GSG's own preview is also solid.
 
-1.0.2 DÜZELTMELERİ
-Thin Walled giriş adı, kurulu Redshift StandardMaterial tanımından doğrulanan
-refr_thin_walled olarak düzeltildi. Sheen ağırlığı, rengi ve pürüzlülüğü;
-Coat ağırlığı, rengi, pürüzlülüğü, IOR, anisotropy ve rotation aktarımı eklendi.
-Giriş adları Redshift/res/core/Data/Strings/en-US/rscore.json ile karşılaştırıldı.
-Önizleme renderı başarısız olursa mevcut doku/hazır önizleme görünmeye devam eder.
-Gönderilen beş malzemenin ayrıştırılması ve hedef parametrelerle düğüm kurma
-mantığı C4D dışında denetlendi. Bu, gerçek Redshift render testi değildir.
-Coat affect_color/affect_roughness gibi ilave seçenekler ve aşağıdaki diğer
-karmaşık özellikler desteklenmediklerinde açık hata vermeye devam eder.
+Thin-film metal (Magnesium, 116.2 nm, IOR 1.45): only a slight warm tint in Redshift Standard, distinct magenta-pink in OpenPBR. Disabling Coat makes no difference; units are accurate (Standard in nm, OpenPBR in µm). The difference stems from Redshift's two nodes' thin-film models on metals, not a translation error.
 
-1.0.1 DÜZELTMELERİ
-Kaydırılan görseller, simgeler ve yazılar görünür alan sınırında fiziksel
-olarak kırpılır; durum çubuğuna taşmaz. Adsız dosyalarda dosya adı gösterilir.
-Kaynak penceresinin etiketleri 16, düğmeleri 20 px olarak özel çizilir.
-Thin Walled, Redshift Standard Material'ın ilgili bool girişine aktarılır.
-Kağıt/kumaşta bu özelliğin tek başına açık olması artık aktarımı engellemez.
-Diğer desteklenmeyen kanallar sessizce atlanmaz. 15 çevrimdışı kontrol geçti.
-Gerçek C4D/Redshift çalıştırılmadı.
+Ctrl+Z (unverified in 1.0.5): adding a material (Standard and OpenPBR), adding a new gobo light, assigning a gobo to a selected light, and assigning bokeh to a camera all revert completely in a single undo step (the material/light is deleted, and light texture and camera bokeh settings are restored).
 
-KURULUM
-1. Cinema 4D'yi kapatın.
-2. C4DEPO klasörünü TAMAMIYLA şu klasöre kopyalayın:
-   C:\Program Files\Maxon Cinema 4D 2027\plugins\
-3. Son dosya yolu plugins\C4DEPO\C4DEPO.pyp olmalıdır.
-   Önceki GSG_Library eklenti klasörünü kaldırıp C4DEPO klasörünü koyun. İkinci bir eklenti
-   kopyasını farklı adla aynı plugins klasörüne koymayın.
-4. C4D'yi açın. Extensions > C4DEPO veya Shift+C > C4DEPO.
+OpenPBR -> Standard fallback: with OpenPBR selected, Embossed Metals (with anisotropy rotation maps) builds cleanly with Redshift Standard and renders properly. Both the status bar notice ("Will be added with Redshift Standard: no anisotropy rotation equivalent in OpenPBR") and the reason in the add message are generated.
 
-YENİ ARAYÜZ
-Solda ayrı Kaynaklar ve Paketler bölümleri, ortada yan yana üç görselli
-kart, sağda önizleme ve işlem düğmeleri bulunur. Sol ve sağ sütunlar eşittir.
-Önce kaynağı, sonra o kaynağın paketini seçin; kartlara tek tıklamayla geçin.
-Kaynak, paket, malzeme ve gerektiğinde ayrıntı alanı ayrı ayrı kayar.
-Fare tekeri, kaydırma tutamağı ve kartlarda klavye okları kullanılabilir.
-Uzun adların üzerine gelince tam ad görünür. Ayrıntılar kapalı başlar.
+1.0.6 CHANGES
+UI:
 
-Yalnız kullanıcının eklediği klasörler kaynak olarak görünür. D:\GSG veya
-D:\Greyscalegorilla gibi klasörler artık kendiliğinden eklenmez.
-Sıfırla (üst çubuk, Yenile'nin solunda): onaydan sonra tüm kaynakları ve
-taranmış katalogu temizler; eklenti boş kütüphaneyle açılır. Diskteki dosyalar
-ve D:\C4DEklenti\Onizlemeler içindeki önizlemeler silinmez.
-Klasör ekle: kaynağa ad verin, klasörünü seçin, Ekle'ye basın.
-Konumu güncelle: kaynak erişilemez olunca Paketler alanında çıkar; taşınan
-kaynağın yeni klasörünü seçin.
-Ayrıntılar > Kaynağı katalogdan kaldır: yalnız katalog bağlantısını kaldırır.
-Bu işlem diskteki kaynak dosyalarını silmez. Kaynaklar kopyalanmaz.
-Yenile, kaynakları arka planda yeniden tarar. İlk açılışta tarama gerekebilir.
-İşlemin/hatanın tamamını okumak için alt durum satırına tıklayın.
+The Sources box scales dynamically with the number of sources (1–5 rows, scrolls inside the box beyond that); matches Figma dimensions at 3 sources.
 
-ÖNİZLEME VE EKLEME
-Görsel sırası: kaydedilmiş özel sahne renderı, paketin hazır önizlemesi,
-son olarak kaynak renk dokusu. Kaynak doku, malzeme renderı olarak sunulmaz.
-Görseller yalnız görünür kartlar için yüklenir. Otomatik toplu render yoktur.
-Önizlemeyi yenile, C4D düğüm önizlemesinin kullandığı Redshift küre sahnesini
-kullanır (stüdyo HDRI ışığı, aynı kamera ve arka plan):
-  <C4D kurulumu>\Redshift\res\materialpreview\sphere.c4d
-Sahne yalnız okunur, hiç kaydedilmez. Önizleme 512 px render edilir
-(C4D içinde Craft Soap 012 için yaklaşık 4 saniye). Eski önizlemeler bu
-sürümde geçersiz sayılır; her malzeme için yeniden render gerekir.
-Üretilen PNG önizlemeler D:\C4DEklenti\Onizlemeler içindedir (1.0.7'den önce
-doğrudan D:\C4DEklenti içindeydi); görsel önbellek 200 MB'dır.
-Redshift'in kendi doku önbelleği ayrıdır. Bellekteki görseller 512 px ile
-sınırlanır ve en fazla 56 kayıt tutulur.
+With a single source, the source name under "Packages" is hidden and the list shifts up, fitting 16 rows instead of 13 in the package list. The name is shown with 0 or 2+ sources.
 
-Malzemeyi ekle, Redshift malzemesini Malzeme Yöneticisi'ne ekler.
-Seçili nesneye otomatik atama yapmaz. Model ve HDRI kayıtlarında düğme
-Sahneye ekle olarak değişir. Yardımcı haritalar malzeme olarak eklenmez.
+The top bar displays "C4DEPO" with the version number small and muted next to it (full title appears in the window title bar).
+The catalog is rescanned only when scanning rules or sources change; upgrading the version alone does not trigger a rescan.
+UI changes in this version were not viewed inside C4D; dimensions were calculated via code.
 
-Yalnız doku haritası olan (USD'siz) malzemelerde: scatteringweight haritası
-Subsurface ağırlığına, temel renk dokusu ayrı bir subsurface rengi yoksa
-Subsurface rengine, scatteringdistancescale haritası Subsurface Radius
-rengine bağlanır.
+1.0.5 CHANGES
+On first launch, the catalog is rescanned once; old previews require re-rendering.
+Catalog (reduced from 10,312 cards to 5,648 in D:\Greyscalegorilla):
 
-VERİLER VE UYUMLULUK
-Mevcut kaynak ayarları C4D Preferences\GSG_Library içinden okunur.
-sources.json: kaynak yolları ve görünen adlar. catalog.json: taranan kayıtlar.
-Eklenti Program Files'a katalog, yazı görseli veya önizleme yazmaz.
-Tür filtresi vardır; arama, favori ve son kullanılanlar eklenmedi.
-Fontlar süreç içinde özel yüklenir; Windows'a font kurulmaz, pip gerekmez.
-Inter Regular/SemiBold ve SIL Open Font License res\fonts altındadır.
-Yüklenemezse Windows Segoe UI, yazı çizim hatasında C4D fontu kullanılır.
-Kaynak ekleme, konum güncelleme, kaldırma ve sıfırlama pencereleri özel
-çizilir; yalnız klasör seçici ve pencere başlık çubuğu işletim sistemine aittir.
+Materials with additional maps are now added (previously 395 materials failed): AO, puzzle matte, density, wrinkle, and coat normal are skipped (a note is logged); edge tint -> Reflection/Specular Color; if no normal map is present, the bump map becomes a Height Field bump. If two files exist for the same map, the first one is used.
 
-Bu sürüm arayüz ve dönüştürücü güncellemesidir. Her USD/MaterialX ağı
-desteklenmez. Sheen, temel Coat, Transmission (cam), Emission ve Thin Film
-desteklenir: transmission -> Refraction (ağırlık, renk, ek pürüzlülük,
-derinlik cm'ye çevrilerek, saçılma rengi ve yönü), emission -> Emission,
-thin film -> Thin Film (nm). Dispersion, dokulu transmission_depth ve
-bilinmeyen düğümler hata bildirir. Yalnız doku haritası olan malzemelerdeki
-"thinfilm" haritaları kullanılmaz.
-.tx görüntüleme ve aktarımı C4D/Redshift dosya desteğine bağlıdır.
+_NORM normal maps and coatopacity are recognized (345 normal maps are now linked to their materials); _OGL is preferred over _DX for normal maps.
 
-DOĞRULAMA SINIRI
-C4D açılmadı, eklenti C4D içine kurulmadı, gerçek Redshift renderı alınmadı.
-Python sözdizimi, gezinme, pencere konumundan bağımsız tıklama koordinatları,
-kaydırma, klavye, kaynak ayarları ve dosya çoğaltmama C4D dışında kontrol edildi.
-Çevrimdışı arayüz görseli aynı çizim komutlarından üretilmiştir; bu görsel,
-gerçek C4D içinde çalıştığının kanıtı değildir. C4D testi kullanıcıya bırakıldı.
+Animated gobo frames are grouped into a single card (e.g., "Abstract01 · 180 frames").
 
-Geliştirme eklenti kimliği 1000001 olarak korundu. Kimlik çakışması varsa
-Python Console açıklama verir. Halka açık dağıtım için benzersiz Maxon ID gerekir.
+The _sm thumbnail copy of an HDRI is no longer listed separately; it is used as the card thumbnail.
 
-Kaynaklar:
+GSG product codes are stripped from names (such as GSG_MA032_A001_).
+Light and camera assets are no longer converted into materials:
+
+Gobo -> texture of a Redshift Spot light (Add gobo light). If a RS Spot light is selected, it is assigned to it; otherwise, a new light is created. Animated gobos play in a loop.
+
+Area Light Maps -> texture of a Redshift Area light (Add area light); if a RS Area light is selected, it is assigned to it.
+
+Bokeh -> enables Bokeh on the active RS Camera in the viewport, sets Diaphragm to "Image", and assigns the image (Assign bokeh to camera). Displays a clear error if there is no active RS Camera.
+
+HDRI -> Dome Light (same as before).
+UI: the selected type tab's label is no longer truncated in the top bar (fixes the "Tü…" bug).
+Verified inside C4D 2027.1: Triplanar settings (Tri-Planar, Object), Standard/OpenPBR setup and rendering of sample materials, gobo/animated gobo, area light, and bokeh assignments. Unverified: Ctrl+Z undo, OpenPBR opacity texture. Known difference: on thin-film metals, color is visible in OpenPBR but not in Redshift Standard (values are transferred accurately).
+
+1.0.4 CHANGES
+Sources: GSG folders are no longer added automatically; Reset was added to the top bar.
+Material: fixed Subsurface color and radius on texture-only materials; added Transmission (glass), Emission, and Thin Film translation.
+Preview: 512 px render using Redshift's native sphere scene.
+The UI was compared against both Figma pages: the status bar displays context-sensitive left/right text and colored notifications; loading, empty, no preview/error, unreachable source, and empty package messages match Figma; for unrendered materials, the button changes to "Generate preview". Expanding Details opens a titled panel (Source, Package, Material). "Remove source?" and Reset confirmations use custom-drawn dialogs. Update location appears only on unreachable sources.
+Icon: flat circle in the UI's yellow accent color.
+Add options (right panel, saved to: Preferences\GSG_Library\settings.json):
+
+Redshift Standard / OpenPBR: the Redshift shader node used to build the material. OpenPBR mapping follows Standard Surface -> OpenPBR rules (sheen -> fuzz, thin film nm -> µm, subsurface radius color -> Radius Scale). For features not directly supported by OpenPBR, see 1.0.6: these materials are built with Standard.
+
+UV / Triplanar: Triplanar connects a single RS UV Context Projection node in Tri-Planar mode to the Output's UV Context input; all textures, normal map, and displacement share the same projection. Operates in Object space. Clicking the active Triplanar button changes the repeat size (cm); default is 100 cm.
+
+Previews are rendered using the selected model and projection; each combination is stored separately.
+Type filter: All / Materials / Models / HDRI tabs in the top bar filter the package list by type. Textures, Gobos, and Bokeh appear only under All.
+
+1.0.3 FIXES
+The scrollbar thumb is calculated using the initial mouse position and initial scroll offset, preventing drift caused by window position or repeated events. Clicking outside the thumb scrolls by page; Esc cancels dragging.
+Card height, 12 px spacing, the right preview pane, and the status bar were aligned closer to Figma dimensions. The Add Folder / Update Location dialog uses a single custom-drawn input field instead of native edit boxes.
+Fields support Unicode text, selection, arrow keys, Tab, and Ctrl+A/C/X/V.
+The folder picker and window title bar belong to the operating system.
+Audited outside C4D; actual input and scrolling inside C4D must be verified through user testing. Exact host rendering was not verified.
+
+1.0.2 FIXES
+The Thin Walled input name was fixed to refr_thin_walled, verified against the installed Redshift StandardMaterial definition. Added translation for Sheen weight, color, and roughness; and Coat weight, color, roughness, IOR, anisotropy, and rotation.
+Input names were cross-checked against Redshift/res/core/Data/Strings/en-US/rscore.json.
+If preview rendering fails, the existing texture or bundled preview remains visible.
+Parsing of the five submitted materials and node-building logic with target parameters were audited outside C4D. This is not an actual Redshift render test.
+Additional options like Coat affect_color/affect_roughness and the other complex features listed below continue to raise explicit errors when unsupported.
+
+1.0.1 FIXES
+Scrolled images, icons, and text are physically clipped at the visible viewport boundary and no longer overflow into the status bar. Files without a title display their filename.
+Labels in the Source dialog are custom-drawn at 16 px and buttons at 20 px.
+Thin Walled is mapped to the corresponding boolean input on the Redshift Standard Material.
+Having this property enabled alone on paper/fabric no longer blocks translation.
+Other unsupported channels are not silently skipped. Passed 15 offline checks.
+Actual C4D/Redshift was not executed.
+
+INSTALLATION
+
+Close Cinema 4D.
+
+Copy the ENTIRE C4DEPO folder into:
+C:\Program Files\Maxon Cinema 4D 2027\plugins\
+
+The final path must be plugins\C4DEPO\C4DEPO.pyp.
+Remove any previous GSG_Library plugin folder and replace it with the C4DEPO folder. Do not place a second copy of the plugin under a different name in the same plugins folder.
+
+Open C4D. Go to Extensions > C4DEPO or press Shift+C > C4DEPO.
+
+NEW INTERFACE
+On the left are separate Sources and Packages sections, in the center is a three-column visual card grid, and on the right are the preview and action buttons. The left and right columns have equal widths.
+Select a source first, then a package within that source; switch cards with a single click.
+Sources, packages, materials, and the details area (when needed) scroll independently.
+Mouse wheel, scrollbar thumb, and keyboard arrow keys (on cards) are supported.
+Hovering over long names displays the full name. Details starts collapsed.
+
+Only user-added folders appear as sources. Folders like D:\GSG or D:\Greyscalegorilla are no longer added automatically.
+Reset (top bar, to the left of Refresh): after confirmation, clears all sources and the scanned catalog; the plugin opens with an empty library. Files on disk and previews inside D:\C4DEklenti\Onizlemeler are not deleted.
+Add folder: give the source a name, select its folder, and click Add.
+Update location: appears in the Packages area when a source becomes unreachable; select the moved source's new folder.
+Details > Remove source from catalog: removes only the catalog link. This does not delete source files on disk. Sources are not copied.
+Refresh rescans sources in the background. A scan may be required on first launch.
+Click the bottom status bar to read the full action or error message.
+
+PREVIEW AND ADDING
+Visual fallback order: saved custom scene render, package's bundled preview, and finally the source color texture. A source texture is never presented as a material render.
+Images are loaded only for visible cards. There is no automatic batch rendering.
+Refresh preview uses the Redshift sphere scene utilized by C4D's node preview (studio HDRI lighting, identical camera and background):
+\Redshift\res\materialpreview\sphere.c4d
+The scene is read-only and never saved. Previews are rendered at 512 px (approx. 4 seconds for Craft Soap 012 inside C4D). Old previews are considered invalid in this version; each material requires re-rendering.
+Generated PNG previews are stored in D:\C4DEklenti\Onizlemeler (prior to 1.0.7, they were stored directly in D:\C4DEklenti); the image cache limit is 200 MB.
+Redshift's own texture cache is separate. In-memory images are capped at 512 px, with a maximum of 56 entries kept.
+
+Add material adds the Redshift material to the Material Manager. It does not automatically assign it to the selected object. For Model and HDRI entries, the button changes to Add to scene. Utility maps are not added as materials.
+
+For texture-only materials (without USD): the scatteringweight map connects to Subsurface weight, the base color texture connects to Subsurface color if no separate subsurface color exists, and the scatteringdistancescale map connects to Subsurface Radius color.
+
+DATA AND COMPATIBILITY
+Existing source settings are read from C4D Preferences\GSG_Library.
+sources.json: source paths and display names. catalog.json: scanned entries.
+The plugin does not write catalogs, font bitmaps, or previews into Program Files.
+Type filtering is available; search, favorites, and recents have not been added.
+Fonts are custom-loaded in-process; no fonts are installed to Windows and pip is not required.
+Inter Regular/SemiBold and the SIL Open Font License are located under res\fonts.
+If they fail to load, Windows Segoe UI is used, falling back to the C4D font on text-drawing errors.
+Add source, update location, remove, and reset dialogs are custom-drawn; only the folder picker and window title bar belong to the OS.
+
+This release is a UI and converter update. Not every USD/MaterialX graph is supported. Sheen, basic Coat, Transmission (glass), Emission, and Thin Film are supported: transmission -> Refraction (weight, color, extra roughness, depth converted to cm, scatter color and direction), emission -> Emission, thin film -> Thin Film (nm). Dispersion, textured transmission_depth, and unknown nodes report an error. "thinfilm" maps in texture-only materials are not used.
+.tx viewing and translation depend on C4D/Redshift file support.
+
+VERIFICATION SCOPE
+C4D was not opened, the plugin was not installed inside C4D, and no actual Redshift renders were taken.
+Python syntax, navigation, window-position-independent click coordinates, scrolling, keyboard input, source settings, and non-duplication of files were verified outside C4D.
+The offline UI preview was generated from the same drawing commands; this image is not proof of execution inside actual C4D. C4D testing is left to the user.
+
+The development plugin ID was kept as 1000001. If an ID conflict occurs, the Python Console provides details. A unique Maxon ID is required for public distribution.
+
+Sources:
 Maxon Python SDK: https://developers.maxon.net/docs/py/2027_0_0/modules/c4d.gui/GeUserArea/index.html
 Inter 4.1: https://github.com/rsms/inter/releases/tag/v4.1
